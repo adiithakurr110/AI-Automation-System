@@ -21,15 +21,44 @@ class TestPrimeChecker(unittest.TestCase):
                 self.assertFalse(is_prime(number))
 
     def test_large_prime(self):
-        self.assertTrue(is_prime(7919))
+        primes = [7919, 104729, 1000003]
+        for number in primes:
+            with self.subTest(number=number):
+                self.assertTrue(is_prime(number))
+
+    def test_large_composite(self):
+        composites = [1000000, 999999, 1004]
+        for number in composites:
+            with self.subTest(number=number):
+                self.assertFalse(is_prime(number))
 
     def test_invalid_boolean(self):
-        with self.assertRaises(TypeError):
-            is_prime(True)
+        for value in [True, False]:
+            with self.subTest(value=value):
+                with self.assertRaises(TypeError):
+                    is_prime(value)
 
     def test_invalid_string(self):
         with self.assertRaises(TypeError):
             is_prime("hello")
+
+    def test_invalid_float(self):
+        floats = [5.0, 7.2, 0.0, -3.5]
+        for value in floats:
+            with self.subTest(value=value):
+                with self.assertRaises(TypeError):
+                    is_prime(value)
+
+    def test_invalid_none(self):
+        with self.assertRaises(TypeError):
+            is_prime(None)
+
+    def test_invalid_collections(self):
+        collections = [[1, 2, 3], {"a": 1}, (5,), {7}]
+        for item in collections:
+            with self.subTest(item=item):
+                with self.assertRaises(TypeError):
+                    is_prime(item)
 
 
 if __name__ == "__main__":
